@@ -11,6 +11,7 @@ Analisador de logs de servidor escrito em Rust. O `ruslog` examina arquivos linh
 - [Visão geral](#visao-geral)
 - [Requisitos](#requisitos)
 - [Começar rápido](#comecar-rapido)
+- [Solução de problemas](#solucao-de-problemas)
 - [Como analisar logs](#como-analisar-logs)
 - [Filtros](#filtros)
 - [Busca de texto](#busca-de-texto)
@@ -85,6 +86,30 @@ Também é possível chamar o binário pelo Cargo:
 ```bash
 cargo run -p ruslog -- caminho/do/servidor.log
 ```
+
+## Solução de problemas
+
+### `Permissão negada` ao executar `./ruslog`
+
+O arquivo não está marcado como executável. Na pasta onde o binário e o log estão salvos, habilite a permissão e passe o log como argumento:
+
+```bash
+cd ~/Downloads
+chmod +x ./ruslog
+./ruslog ./server.log
+```
+
+Não é necessário usar `sudo`. Se o arquivo veio dentro de um `.tar.gz`, extraia-o e aplique `chmod +x` ao binário extraído caso a permissão não tenha sido preservada.
+
+### `ruslog: comando não encontrado`
+
+O diretório atual normalmente não faz parte do `PATH`. Execute o arquivo local com `./` e informe o caminho do log:
+
+```bash
+./ruslog ./server.log
+```
+
+`sudo ./ruslog` não substitui a permissão de execução. Primeiro use `chmod +x ./ruslog`; depois rode sem `sudo`.
 
 ## Filtros
 
