@@ -1,0 +1,9 @@
+2026-12-18T09:00:00Z INFO server STARTED on 0.0.0.0:8080
+2026-12-18T09:00:01Z INFO GET /health 200 3ms
+2026-12-18T09:02:14Z WARN retrying upstream request attempt=2
+2026-12-18T09:02:40Z ERROR database connection refused
+2026-12-18T09:05:12Z INFO GET /api/users 200 24ms
+2026-12-18T09:07:03Z WARN response SLOW duration=1200ms
+2026-12-18T09:08:11Z ERROR OOM worker=api-2
+2026-12-18T09:09:00Z INFO service READY
+2026-12-18T09:10:22Z INFO GET /metrics 200 5ms
